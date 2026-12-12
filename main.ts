@@ -15,8 +15,8 @@ const UNKNOWN = -1, EMPTY = 0, FILLED = 1;
 
 function solvePuzzle(text) {
   const lines = text.trim().split('\n');
-  const [W, H] = lines[0].split(' ').map(Number);
-  const parseClue = (l) => (l.trim() === '0' ? [] : l.trim().split(' ').map(Number));
+  const [W, H] = lines[0].trim().split(/\s+/).map(Number);
+  const parseClue = (l) => (l.trim() === '0' ? [] : l.trim().split(/\s+/).map(Number));
   const rowClues = lines.slice(1, 1 + H).map(parseClue);
   const colClues = lines.slice(1 + H, 1 + H + W).map(parseClue);
   const maxL = Math.max(W, H);
